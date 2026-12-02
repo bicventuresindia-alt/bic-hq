@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIC Headquarter</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0D1B3E;color:#fff;font-family:system-ui,sans-serif;text-align:center}p{opacity:.7}a{color:#f5c542}</style></head>
+<body><div><h2>BIC Headquarter</h2><p id="m">Mac se jud rahe hain…</p></div>
+<script>
+const office = location.search.includes('office') || location.hash.includes('office');
+fetch('link.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
+  if (!j.url) throw 0;
+  location.replace(j.url + (office ? '/office' : '/'));
+}).catch(() => { document.getElementById('m').innerHTML = 'Mac abhi offline hai. 1 min baad <a href="">dobara try</a> karo.'; });
+</script></body></html>
